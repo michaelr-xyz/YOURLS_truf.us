@@ -11,6 +11,19 @@ Author URI: https://ozh.org/
 // Kick in if the loader does not recognize a valid pattern
 yourls_add_action('redirect_keyword_not_found', 'ozh_yourls_qrcode', 1);
 
+function ozh_yourls_qrcode_api_url( $keyword, $format = 'png' ) {
+        $format = $format === 'svg' ? 'svg' : 'png';
+        $params = array(
+                'size' => '200x200',
+                'qzone' => 2,
+                'ecc' => 'M',
+                'format' => $format,
+                'data' => YOURLS_SITE.'/'.$keyword,
+        );
+
+        return 'https://api.qrserver.com/v1/create-qr-code/?'.http_build_query( $params, '', '&', PHP_QUERY_RFC3986 );
+}
+
 function ozh_yourls_qrcode( $request ) {
         // Get authorized charset in keywords and make a regexp pattern
         $pattern = yourls_make_regexp_pattern( yourls_get_shorturl_charset() );
@@ -20,10 +33,35 @@ function ozh_yourls_qrcode( $request ) {
                 // this shorturl exists?
                 $keyword = yourls_sanitize_keyword( $matches[1] );
                 if( yourls_is_shorturl( $keyword ) ) {
-                        // Show the QR code then!
+                        $is_download = isset( $_GET['download'] ) && $_GET['download'] === '1';
+                        $format = $is_download || ( isset( $_GET['format'] ) && $_GET['format'] === 'svg' ) ? 'svg' : 'png';
+                        $qr_url = ozh_yourls_qrcode_api_url( $keyword, $format );
+
+                        if( $is_download ) {
+                                $response = yourls_http_get( $qr_url, array( 'Accept' => 'image/svg+xml' ), array(), array( 'timeout' => 10 ) );
+                                $svg = is_object( $response ) && isset( $response->body ) ? $response->body : '';
+
+                                if( !is_object( $response ) || $response->status_code !== 200 || !preg_match( '/<svg(?:\s|>)/i', $svg ) ) {
+                                        http_response_code( 502 );
+                                        exit( 'QR code unavailable' );
+                                }
+
+                                $filename = preg_replace( '/[^A-Za-z0-9_-]/', '', $keyword );
+                                while( ob_get_level() > 0 ) {
+                                        if( !ob_end_clean() ) {
+                                                break;
+                                        }
+                                }
+                                header( 'Content-Type: image/svg+xml; charset=utf-8' );
+                                header( 'Content-Disposition: attachment; filename="qr-'.( $filename ?: 'code' ).'.svg"' );
+                                header( 'X-Content-Type-Options: nosniff' );
+                                header( 'Cache-Control: no-store' );
+                                echo $svg;
+                                exit;
+                        }
+
                         // API documentation: https://goqr.me/api/doc/create-qr-code/
-                        // Terms: Requesting IP and referrer are loged, but not requested QR data. Limit 10,000 requests per day.
-                        header('Location: https://api.qrserver.com/v1/create-qr-code/?size=200x200&qzone=2&ecc=M&data='.YOURLS_SITE.'/'.$keyword);
+                        header( 'Location: '.$qr_url );
                         exit;
                 }
         }

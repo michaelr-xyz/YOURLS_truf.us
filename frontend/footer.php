@@ -60,6 +60,35 @@
 			window.location.href=window.location.href;
 		});
 	}
+
+	const qrPaperSize = document.querySelector('#qr-paper-size');
+	const qrPrintButton = document.querySelector('#print-qr-button');
+	const qrPageRules = document.createElement('style');
+	const qrPaperFormats = {
+		letter: 'letter',
+		legal: 'legal',
+		tabloid: 'tabloid',
+		a3: 'A3',
+		a4: 'A4',
+		a5: 'A5'
+	};
+
+	if (qrPaperSize && qrPrintButton) {
+		qrPageRules.id = 'qr-page-rules';
+		document.head.appendChild(qrPageRules);
+
+		function updateQrPrintPage() {
+			const selectedFormat = qrPaperFormats[qrPaperSize.value];
+			const pageSize = selectedFormat || 'auto';
+			qrPageRules.textContent = '@page { size: ' + pageSize + '; margin: 0.25in; }';
+		}
+
+		qrPaperSize.addEventListener('change', updateQrPrintPage);
+		qrPrintButton.addEventListener('click', function() {
+			window.print();
+		});
+		updateQrPrintPage();
+	}
 </script>
 
 <?php if (enableTurnstile) : ?>

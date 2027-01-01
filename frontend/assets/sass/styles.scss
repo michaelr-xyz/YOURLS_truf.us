@@ -14,6 +14,9 @@ $input-font-weight: 700;
 $btn-font-weight: 700;
 $input-border-width: 0;
 $border-radius: 6px;
+$link-color: #ffffff;
+$link-hover-color: #bebebe;
+$link-decoration: none;
 
 // Bootstrap Imports
 @import '../../node_modules/bootstrap/scss/bootstrap.scss';
@@ -42,5 +45,55 @@ $border-radius: 6px;
             width: 100%;
             border-radius: $border-radius !important;
         }
+    }
+}
+
+.qr-print-sheet {
+    display: none;
+}
+
+@media print {
+    @page {
+        margin: 0.25in;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .qr-print-sheet,
+    .qr-print-sheet * {
+        visibility: visible !important;
+    }
+
+    .qr-print-sheet {
+        position: fixed !important;
+        inset: 0 !important;
+        display: grid !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        place-items: center;
+    }
+
+    .qr-print-sheet img {
+        width: 100vh;
+        height: 100vh;
+        max-width: 100vw;
+        max-height: 100vh;
+        aspect-ratio: 1;
+        object-fit: contain;
+        border: 0 !important;
+        padding: 0 !important;
     }
 }
