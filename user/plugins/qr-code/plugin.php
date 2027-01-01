@@ -16,12 +16,32 @@ function ozh_yourls_qrcode_api_url( $keyword, $format = 'png' ) {
         $params = array(
                 'size' => '200x200',
                 'qzone' => 2,
-                'ecc' => 'M',
+                'ecc' => 'H',
                 'format' => $format,
                 'data' => YOURLS_SITE.'/'.$keyword,
         );
 
         return 'https://api.qrserver.com/v1/create-qr-code/?'.http_build_query( $params, '', '&', PHP_QUERY_RFC3986 );
+}
+
+function ozh_yourls_qrcode_add_logo( $svg ) {
+        $logo_path = YOURLS_ABSPATH.'/frontend/assets/img/logo-black.png';
+        if( !is_readable( $logo_path ) ) {
+                return false;
+        }
+
+        $logo = file_get_contents( $logo_path );
+        if( $logo === false || !preg_match( '/<svg(?:\s|>)/i', $svg ) ) {
+                return false;
+        }
+
+        $logo_data = base64_encode( $logo );
+        $overlay = '<rect x="40%" y="40%" width="20%" height="20%" fill="#fff"/>'
+                .'<image x="42%" y="42%" width="16%" height="16%" href="data:image/png;base64,'.$logo_data.'"/>';
+        $replacements = 0;
+        $svg = preg_replace( '/<\/svg\s*>/i', $overlay.'</svg>', $svg, 1, $replacements );
+
+        return $replacements === 1 ? $svg : false;
 }
 
 function ozh_yourls_qrcode( $request ) {
@@ -42,6 +62,12 @@ function ozh_yourls_qrcode( $request ) {
                                 $svg = is_object( $response ) && isset( $response->body ) ? $response->body : '';
 
                                 if( !is_object( $response ) || $response->status_code !== 200 || !preg_match( '/<svg(?:\s|>)/i', $svg ) ) {
+                                        http_response_code( 502 );
+                                        exit( 'QR code unavailable' );
+                                }
+
+                                $svg = ozh_yourls_qrcode_add_logo( $svg );
+                                if( $svg === false ) {
                                         http_response_code( 502 );
                                         exit( 'QR code unavailable' );
                                 }

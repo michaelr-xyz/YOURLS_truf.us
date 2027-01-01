@@ -114,7 +114,10 @@
 									<!-- Michael <span class="info">View info &amp; stats at <a href="<?php echo $shorturl; ?>+"><?php echo $url; ?>+</a></span> -->
 									<h3 class="h5 text-center mt-4">Here's your QR code</h3>
 									<div class="qr-screen-preview text-center">
-										<img src="<?php echo $safeQrImageUrl; ?>" alt="QR code for <?php echo $safeShorturl; ?>" width="200" height="200" class="img-fluid border rounded p-2 bg-white" loading="lazy">
+										<div class="qr-image-frame">
+											<img src="<?php echo $safeQrImageUrl; ?>" alt="QR code for <?php echo $safeShorturl; ?>" width="200" height="200" class="qr-code img-fluid border rounded p-2 bg-white" loading="lazy">
+											<img src="<?php echo YOURLS_SITE . logo; ?>" alt="" class="qr-logo" aria-hidden="true">
+										</div>
 									</div>
 									<div class="qr-controls mt-3">
 										<div class="row g-2 align-items-end">
@@ -141,7 +144,10 @@
 										</div>
 									</div>
 									<div class="qr-print-sheet" aria-hidden="true">
-										<img src="<?php echo $safeQrImageUrl; ?>" alt="QR code for <?php echo $safeShorturl; ?>">
+										<div class="qr-image-frame">
+											<img src="<?php echo $safeQrImageUrl; ?>" alt="QR code for <?php echo $safeShorturl; ?>" class="qr-code">
+											<img src="<?php echo YOURLS_SITE . logo; ?>" alt="" class="qr-logo">
+										</div>
 									</div>
 									</div>
 								</div>
