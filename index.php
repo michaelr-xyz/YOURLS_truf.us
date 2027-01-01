@@ -123,10 +123,9 @@
 										<a class="btn btn-primary" href="<?php echo $safeQrDownloadUrl; ?>">Download SVG</a>
 									</div>
 									<div class="qr-controls mt-3">
-										<div class="row g-2 align-items-end">
-											<div class="col-12 col-md-8">
-												<label class="form-label mb-1" for="qr-paper-size">Paper size</label>
-												<select class="form-select" id="qr-paper-size">
+										<div class="qr-print-controls mx-auto">
+											<label class="form-label mb-1" for="qr-paper-size">Print Configuration</label>
+											<select class="form-select" id="qr-paper-size">
 													<option value="auto">Use printer settings</option>
 													<optgroup label="United States">
 														<option value="letter">8.5 x 11 in - Letter</option>
@@ -147,11 +146,8 @@
 														<option value="a4">210 x 297 mm - A4</option>
 														<option value="a5">148 x 210 mm - A5</option>
 													</optgroup>
-												</select>
-											</div>
-											<div class="col-12 col-md-4 d-grid">
-												<button class="btn btn-primary" type="button" id="print-qr-button">Print QR code</button>
-											</div>
+											</select>
+											<button class="btn btn-primary" type="button" id="print-qr-button">Print QR code</button>
 										</div>
 									</div>
 									<div class="qr-print-sheet" aria-hidden="true">

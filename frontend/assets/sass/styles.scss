@@ -69,6 +69,29 @@ $link-decoration: none;
     width: 100%;
 }
 
+.qr-print-controls {
+    display: grid;
+    width: max-content;
+    max-width: 100%;
+    justify-items: center;
+}
+
+.qr-print-controls .form-select {
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+    text-align-last: center;
+}
+
+.qr-print-controls #print-qr-button {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.qr-print-controls .form-label {
+    text-align: center;
+}
+
 .qr-logo {
     position: absolute;
     width: 20%;
