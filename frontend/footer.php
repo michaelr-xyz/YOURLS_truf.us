@@ -53,6 +53,28 @@
 		});
 	}
 
+	const shortenForm = document.querySelector('#shortenlink');
+	const shortUrlInput = document.querySelector('#url');
+	const urlValidationError = document.querySelector('#url-validation-error');
+
+	if (shortenForm && shortUrlInput && urlValidationError) {
+		shortenForm.addEventListener('submit', function(event) {
+			if (!shortUrlInput.validity.valid) {
+				event.preventDefault();
+				urlValidationError.classList.remove('d-none');
+				shortUrlInput.setAttribute('aria-invalid', 'true');
+				shortUrlInput.focus();
+			}
+		});
+
+		shortUrlInput.addEventListener('input', function() {
+			if (shortUrlInput.validity.valid) {
+				urlValidationError.classList.add('d-none');
+				shortUrlInput.removeAttribute('aria-invalid');
+			}
+		});
+	}
+
 	const closeShortenedLinkScreenButton = document.querySelector('button#close-shortened-screen');
 
 	if (closeShortenedLinkScreenButton) {

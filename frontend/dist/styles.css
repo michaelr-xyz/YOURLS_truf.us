@@ -11662,6 +11662,13 @@ textarea.form-control-lg {
   text-align: center;
 }
 
+.alert-danger .url-validation-example {
+  color: #fff;
+  background-color: #212529;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+}
+
 @media (max-width: 767.98px) {
   .input-group-block input, .input-group-block button {
     width: 100%;

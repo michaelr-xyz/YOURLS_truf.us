@@ -99,14 +99,14 @@
 
 						<div class="card-body px-5 pb-5">
 							<h2 class="text-uppercase text-center"><?php echo $isExisting ? 'Your existing short link' : 'Your shortened link'; ?></h2>
-							<?php if ($isExisting): ?>
-								<div class="alert alert-info mt-3 mb-0" role="status">
-									This URL already exists, so you can use its existing short link below.
-								</div>
-							<?php endif; ?>
 							
 							<div class="row justify-content-center">
 								<div class="col-10">
+									<?php if ($isExisting): ?>
+										<div class="alert alert-info text-center mt-3 mb-0" role="status">
+											This URL already exists, so you can use its existing short link below.
+										</div>
+									<?php endif; ?>
 									<div class="input-group input-group-block mt-4 mb-3">
 										<input type="text" class="form-control text-uppercase" value="<?php echo $safeShorturl; ?>" required>
 										<button class="btn btn-primary text-uppercase py-2 px-5 mt-2 mt-md-0" type="submit" id="copy-button" data-shorturl="<?php echo $safeShorturl; ?>">Copy</button>
@@ -170,17 +170,20 @@
 
 							<?php if ( isset( $_REQUEST['url'] ) && $_REQUEST['url'] != 'http://' ): ?>
 								<?php if (strpos($message,'added') === false): ?>
-									<div class="alert alert-danger alert-dismissible fade show" role="alert">
+									<div class="alert alert-danger alert-dismissible fade show text-start" role="alert">
 										<span><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></span>
 										<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 									</div>	    
 								<?php endif; ?>
 							<?php endif; ?>
 
-							<form id="shortenlink" method="post" action="">
+							<form id="shortenlink" method="post" action="" novalidate>
 								<div class="input-group input-group-block mt-4 mb-3">
-									<input type="url" name="url" id="url" class="form-control text-uppercase" placeholder="PASTE URL, SHORTEN &amp; SHARE" aria-label="PASTE URL, SHORTEN &amp; SHARE" aria-describedby="shorten-button" required>
+									<input type="url" name="url" id="url" class="form-control text-uppercase text-start" placeholder="https://truf.us" aria-label="URL to shorten" aria-describedby="url-validation-error" required>
 									<input class="btn btn-primary text-uppercase py-2 px-4 mt-2 mt-md-0" type="submit" id="shorten-button" value="Shorten" />
+								</div>
+								<div id="url-validation-error" class="alert alert-danger text-start py-2 px-3 mt-2 mb-2 d-none" role="alert">
+									Please enter a URL. Example: <code class="url-validation-example">https://truf.us</code>
 								</div>
 								<div class="mb-3">
 									<label class="form-label small mb-1" for="title">Title (optional)</label>
