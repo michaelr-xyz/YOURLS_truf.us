@@ -45,17 +45,26 @@
 	}
 
 	function shorten() {
+		global $shorturl, $message, $status, $title, $isExisting;
+
 		// Get parameters -- they will all be sanitized in yourls_add_new_link()
 		$url     = $_REQUEST['url'];
 		$keyword = isset( $_REQUEST['keyword'] ) ? $_REQUEST['keyword'] : '' ;
-		$title   = isset( $_REQUEST['title'] ) ?  $_REQUEST['title'] : '' ;
+		$title   = isset( $_REQUEST['title'] ) ? trim( $_REQUEST['title'] ) : '' ;
+		$title   = $title !== '' ? $title : $url;
 		$text    = isset( $_REQUEST['text'] ) ?  $_REQUEST['text'] : '' ;
 
-		// Create short URL, receive array $return with various information
-		$return  = yourls_add_new_link( $url, $keyword, $title );
-		
-		// Make visible to UI
-		global $shorturl, $message, $status, $title, $isExisting;
+		try {
+			// Use the submitted URL as the default title instead of fetching the remote page.
+			$return = yourls_add_new_link( $url, $keyword, $title );
+		} catch ( Throwable $exception ) {
+			error_log( 'Public short URL creation failed: '.$exception->getMessage() );
+			$shorturl = '';
+			$message = 'We could not create your short link right now. Please try again.';
+			$status = 'fail';
+			$isExisting = false;
+			return;
+		}
 
 		$shorturl = isset( $return['shorturl'] ) ? $return['shorturl'] : '';
 		$message  = isset( $return['message'] ) ? $return['message'] : '';
@@ -81,6 +90,8 @@
 					<?php if( $status === 'success' || $isExisting ):  ?>
 						<?php $url = preg_replace("(^https?://)", "", $shorturl );  ?>
 						<?php $safeShorturl = htmlspecialchars($shorturl, ENT_QUOTES, 'UTF-8'); ?>
+						<?php $safeQrImageUrl = htmlspecialchars($shorturl.'.qr?format=svg', ENT_QUOTES, 'UTF-8'); ?>
+						<?php $safeQrDownloadUrl = htmlspecialchars($shorturl.'.qr?download=1&format=svg', ENT_QUOTES, 'UTF-8'); ?>
 
 						<div class="close-container text-end mt-3 me-3">
 							<button type="button" class="btn-close" id="close-shortened-screen" aria-label="Close"></button>
@@ -102,8 +113,36 @@
 									</div>
 									<!-- Michael <span class="info">View info &amp; stats at <a href="<?php echo $shorturl; ?>+"><?php echo $url; ?>+</a></span> -->
 									<h3 class="h5 text-center mt-4">Here's your QR code</h3>
-									<div class="text-center">
-										<img src="<?php echo $safeShorturl; ?>.qr" alt="QR code for <?php echo $safeShorturl; ?>" width="200" height="200" class="img-fluid border rounded p-2 bg-white" loading="lazy">
+									<div class="qr-screen-preview text-center">
+										<img src="<?php echo $safeQrImageUrl; ?>" alt="QR code for <?php echo $safeShorturl; ?>" width="200" height="200" class="img-fluid border rounded p-2 bg-white" loading="lazy">
+									</div>
+									<div class="qr-controls mt-3">
+										<div class="row g-2 align-items-end">
+											<div class="col-12 col-md-8">
+												<label class="form-label mb-1" for="qr-paper-size">Paper size</label>
+												<select class="form-select" id="qr-paper-size">
+													<option value="auto">Use printer settings</option>
+													<optgroup label="United States">
+														<option value="letter">Letter (8.5 x 11 in)</option>
+														<option value="legal">Legal (8.5 x 14 in)</option>
+														<option value="tabloid">Tabloid / Ledger (11 x 17 in)</option>
+													</optgroup>
+													<optgroup label="ISO A series">
+														<option value="a3">A3 (297 x 420 mm)</option>
+														<option value="a4">A4 (210 x 297 mm)</option>
+														<option value="a5">A5 (148 x 210 mm)</option>
+													</optgroup>
+												</select>
+											</div>
+											<div class="col-12 d-flex flex-wrap justify-content-center gap-2 mt-3">
+												<a class="btn btn-outline-secondary" href="<?php echo $safeQrDownloadUrl; ?>">Download SVG</a>
+												<button class="btn btn-primary" type="button" id="print-qr-button">Print QR code</button>
+											</div>
+										</div>
+									</div>
+									<div class="qr-print-sheet" aria-hidden="true">
+										<img src="<?php echo $safeQrImageUrl; ?>" alt="QR code for <?php echo $safeShorturl; ?>">
+									</div>
 									</div>
 								</div>
 							</div>
@@ -129,6 +168,10 @@
 								<div class="input-group input-group-block mt-4 mb-3">
 									<input type="url" name="url" id="url" class="form-control text-uppercase" placeholder="PASTE URL, SHORTEN &amp; SHARE" aria-label="PASTE URL, SHORTEN &amp; SHARE" aria-describedby="shorten-button" required>
 									<input class="btn btn-primary text-uppercase py-2 px-4 mt-2 mt-md-0" type="submit" id="shorten-button" value="Shorten" />
+								</div>
+								<div class="mb-3">
+									<label class="form-label small mb-1" for="title">Title (optional)</label>
+									<input type="text" name="title" id="title" class="form-control" placeholder="Defaults to the URL">
 								</div>
 								<?php if (enableCustomURL): ?>
 									<a class="btn btn-sm btn-white text-black-50 text-uppercase" data-bs-toggle="collapse" href="#customise-link" role="button" aria-expanded="false" aria-controls="customise-link">
