@@ -119,6 +119,9 @@
 											<img src="<?php echo YOURLS_SITE . logo; ?>" alt="" class="qr-logo" aria-hidden="true">
 										</div>
 									</div>
+									<div class="qr-download text-center mt-3">
+										<a class="btn btn-primary" href="<?php echo $safeQrDownloadUrl; ?>">Download SVG</a>
+									</div>
 									<div class="qr-controls mt-3">
 										<div class="row g-2 align-items-end">
 											<div class="col-12 col-md-8">
@@ -126,19 +129,27 @@
 												<select class="form-select" id="qr-paper-size">
 													<option value="auto">Use printer settings</option>
 													<optgroup label="United States">
-														<option value="letter">Letter (8.5 x 11 in)</option>
-														<option value="legal">Legal (8.5 x 14 in)</option>
-														<option value="tabloid">Tabloid / Ledger (11 x 17 in)</option>
+														<option value="letter">8.5 x 11 in - Letter</option>
+														<option value="legal">8.5 x 14 in - Legal</option>
+														<option value="tabloid">11 x 17 in - Tabloid / Ledger</option>
+													</optgroup>
+													<optgroup label="Photo prints">
+														<option value="wallet">2 x 3 in - Wallet</option>
+														<option value="4x4">4 x 4 in - Square photo</option>
+														<option value="4x6">4 x 6 in - Photo</option>
+														<option value="5x5">5 x 5 in - Square photo</option>
+														<option value="5x7">5 x 7 in - Photo</option>
+														<option value="8x8">8 x 8 in - Square photo</option>
+														<option value="8x10">8 x 10 in - Photo</option>
 													</optgroup>
 													<optgroup label="ISO A series">
-														<option value="a3">A3 (297 x 420 mm)</option>
-														<option value="a4">A4 (210 x 297 mm)</option>
-														<option value="a5">A5 (148 x 210 mm)</option>
+														<option value="a3">297 x 420 mm - A3</option>
+														<option value="a4">210 x 297 mm - A4</option>
+														<option value="a5">148 x 210 mm - A5</option>
 													</optgroup>
 												</select>
 											</div>
-											<div class="col-12 d-flex flex-wrap justify-content-center gap-2 mt-3">
-												<a class="btn btn-outline-secondary" href="<?php echo $safeQrDownloadUrl; ?>">Download SVG</a>
+											<div class="col-12 col-md-4 d-grid">
 												<button class="btn btn-primary" type="button" id="print-qr-button">Print QR code</button>
 											</div>
 										</div>

@@ -68,6 +68,13 @@
 		letter: 'letter',
 		legal: 'legal',
 		tabloid: 'tabloid',
+		wallet: '2in 3in',
+		'4x4': '4in 4in',
+		'4x6': '4in 6in',
+		'5x5': '5in 5in',
+		'5x7': '5in 7in',
+		'8x8': '8in 8in',
+		'8x10': '8in 10in',
 		a3: 'A3',
 		a4: 'A4',
 		a5: 'A5'

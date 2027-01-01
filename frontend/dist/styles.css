@@ -11678,6 +11678,17 @@ textarea.form-control-lg {
   place-items: center;
 }
 
+.qr-download {
+  width: 200px;
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.qr-download .btn {
+  width: 100%;
+}
+
 .qr-logo {
   position: absolute;
   width: 20%;
