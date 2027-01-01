@@ -150,12 +150,6 @@
 											<button class="btn btn-primary" type="button" id="print-qr-button">Print QR code</button>
 										</div>
 									</div>
-									<div class="qr-print-sheet" aria-hidden="true">
-										<div class="qr-image-frame">
-											<img src="<?php echo $safeQrImageUrl; ?>" alt="QR code for <?php echo $safeShorturl; ?>" class="qr-code">
-											<img src="<?php echo YOURLS_SITE . logo; ?>" alt="" class="qr-logo">
-										</div>
-									</div>
 									</div>
 								</div>
 							</div>
@@ -241,6 +235,16 @@
 			</div>
 		</div>
 	</div>
+
+	<?php if( $status === 'success' || $isExisting ): ?>
+		<div class="qr-print-sheet" aria-hidden="true">
+			<div class="qr-image-frame">
+				<img src="<?php echo $safeQrImageUrl; ?>" alt="" class="qr-code">
+				<span class="qr-print-logo-background"></span>
+				<img src="<?php echo YOURLS_SITE . logo; ?>" alt="" class="qr-logo">
+			</div>
+		</div>
+	<?php endif; ?>
 
 	<?php include 'frontend/footer.php'; ?>
 
