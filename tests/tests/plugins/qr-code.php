@@ -21,7 +21,7 @@ class Plugin_Qr_Code_Tests extends PHPUnit\Framework\TestCase {
         $branded_svg = ozh_yourls_qrcode_add_logo( $svg );
 
         $this->assertIsString( $branded_svg );
-        $this->assertStringContainsString( '<rect x="40%" y="40%" width="20%" height="20%"', $branded_svg );
+        $this->assertStringContainsString( '<rect x="40%" y="40%" width="20%" height="20%" fill="#000"/>', $branded_svg );
         $this->assertStringContainsString( 'data:image/png;base64,', $branded_svg );
         $this->assertStringEndsWith( '</svg>', $branded_svg );
     }

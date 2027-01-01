@@ -36,8 +36,8 @@ function ozh_yourls_qrcode_add_logo( $svg ) {
         }
 
         $logo_data = base64_encode( $logo );
-        $overlay = '<rect x="40%" y="40%" width="20%" height="20%" fill="#fff"/>'
-                .'<image x="42%" y="42%" width="16%" height="16%" href="data:image/png;base64,'.$logo_data.'"/>';
+        $overlay = '<rect x="40%" y="40%" width="20%" height="20%" fill="#000"/>'
+                .'<image x="40%" y="40%" width="20%" height="20%" href="data:image/png;base64,'.$logo_data.'"/>';
         $replacements = 0;
         $svg = preg_replace( '/<\/svg\s*>/i', $overlay.'</svg>', $svg, 1, $replacements );
 

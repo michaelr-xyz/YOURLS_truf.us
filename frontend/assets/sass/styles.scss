@@ -62,8 +62,7 @@ $link-decoration: none;
     position: absolute;
     width: 20%;
     height: 20%;
-    padding: 2%;
-    background-color: #fff;
+    background-color: #000;
     object-fit: contain;
 }
 
@@ -120,6 +119,5 @@ $link-decoration: none;
     .qr-print-sheet .qr-logo {
         width: 20%;
         height: 20%;
-        padding: 2%;
     }
 }
