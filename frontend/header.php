@@ -24,7 +24,7 @@
 
         <title>TRUF.us | Spittin TRUF</title>
 
-        <link rel="stylesheet" href="/frontend/dist/styles.css">
+        <link rel="stylesheet" href="/frontend/dist/styles.css?v=<?php echo filemtime(__DIR__ . '/dist/styles.css'); ?>">
 
         <?php if (defined('backgroundImage')) : ?>
             <style>
