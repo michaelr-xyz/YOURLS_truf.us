@@ -36,8 +36,11 @@ yourls_add_action('login_form_end', 'cf_turnstile_inject_script');
 function cf_turnstile_inject_script() {
     echo '<script>
         turnstile.ready(function() {
+            var widgetSize = window.matchMedia("(max-width: 379px)").matches ? "compact" : "flexible";
             turnstile.render(\'#cf-turnstile-container\', {
                 sitekey: \'' . CF_TURNSTILE_SITE_KEY . '\',
+                theme: "light",
+                size: widgetSize,
                 callback: function(token) {
                     document.getElementById(\'cfTokenInput\').value = token;
                     // Send the token to the verification script
@@ -57,6 +60,15 @@ function cf_turnstile_inject_script() {
                         }
                     };
                     xhr.send("token=" + token);
+                },
+                "error-callback": function() {
+                    var container = document.getElementById("cf-turnstile-container");
+                    if (container) {
+                        container.textContent = "Cloudflare verification is unavailable for this address. Please contact the site administrator.";
+                        container.setAttribute("class", "cf-turnstile-error");
+                        container.setAttribute("role", "alert");
+                    }
+                    return true;
                 }
             });
         });

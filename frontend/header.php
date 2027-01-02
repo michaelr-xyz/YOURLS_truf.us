@@ -22,7 +22,7 @@
     	<link rel="icon" href="<?php echo favicon ?>">
 	
 
-        <title>TRUF.us | Spittin TRUF</title>
+        <title><?php echo title ?></title>
 
         <link rel="stylesheet" href="/frontend/dist/styles.css?v=<?php echo filemtime(__DIR__ . '/dist/styles.css'); ?>">
 

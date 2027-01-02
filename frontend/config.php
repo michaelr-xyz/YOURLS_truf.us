@@ -4,7 +4,7 @@
 // GENERAL
 
 // Page title for your site
-define('title', 'TRUF.us | Spittin TRUF'); 
+define('title', 'TRUF.us | Spittin TRUF Yo!');
 
 // The short title of your site, used in the footer and in some sub pages
 define('shortTitle', 'TRUF');

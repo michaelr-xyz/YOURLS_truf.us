@@ -7,11 +7,12 @@
  */
 function yourls_html_logo() {
     yourls_do_action( 'pre_html_logo' );
+    $logo_version = yourls_get_html_context() === 'login' ? '' : '?v=' . YOURLS_VERSION;
     ?>
     <header role="banner">
     <h1>
-        <a href="<?php echo yourls_admin_url( 'index.php' ) ?>" title="YOURLS"><span>YOURLS</span>: <span>Y</span>our <span>O</span>wn <span>URL</span> <span>S</span>hortener<br/>
-        <img src="<?php yourls_site_url(); ?>/images/yourls-logo.svg?v=<?php echo YOURLS_VERSION; ?>" id="yourls-logo" alt="YOURLS" title="YOURLS" /></a>
+        <a href="<?php echo yourls_admin_url( 'index.php' ) ?>" title="TRUF.us | Spittin TRUF Yo!"><span>TRUF.us | Spittin TRUF Yo!</span><br/>
+        <img src="<?php yourls_site_url(); ?>/frontend/assets/img/logo-black.png<?php echo $logo_version; ?>" id="yourls-logo" alt="TRUF.us | Spittin TRUF Yo!" title="TRUF.us | Spittin TRUF Yo!" /></a>
     </h1>
     </header>
     <?php
@@ -61,6 +62,8 @@ function yourls_html_head( $context = 'index', $title = '' ) {
             break;
     }
 
+    $versioned_asset = $context === 'login' ? '' : '?v=' . YOURLS_VERSION;
+
     // Force no cache for all admin pages
     if( yourls_is_admin() && !headers_sent() ) {
         yourls_no_cache_headers();
@@ -77,7 +80,7 @@ function yourls_html_head( $context = 'index', $title = '' ) {
     $bodyclass .= ( yourls_is_mobile_device() ? 'mobile' : 'desktop' );
 
     // Page title
-    $_title = 'YOURLS &mdash; Your Own URL Shortener | ' . yourls_link();
+    $_title = 'TRUF.us | Spittin TRUF Yo!';
     $_title = empty($_title_page) ? $_title : $_title_page . ' &mdash; ' . $_title;
     $title = $title ? $title . " &laquo; " . $_title : $_title;
     $title = yourls_apply_filter( 'html_title', $title, $context );
@@ -88,35 +91,34 @@ function yourls_html_head( $context = 'index', $title = '' ) {
 <head>
     <title><?php echo yourls_esc_html($title); ?></title>
     <meta http-equiv="Content-Type" content="<?php echo yourls_apply_filter( 'html_head_meta_content-type', 'text/html; charset=utf-8' ); ?>" />
-    <meta name="generator" content="YOURLS <?php echo YOURLS_VERSION ?>" />
-    <meta name="description" content="YOURLS &raquo; Your Own URL Shortener' | <?php yourls_site_url(); ?>" />
+    <meta name="description" content="TRUF.us | Spittin TRUF Yo! | <?php yourls_site_url(); ?>" />
     <?php yourls_do_action('html_head_meta', $context); ?>
     <?php yourls_html_favicon(); ?>
-    <script src="<?php yourls_site_url(); ?>/js/jquery-3.5.1.min.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
-    <script src="<?php yourls_site_url(); ?>/js/common.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
-    <script src="<?php yourls_site_url(); ?>/js/jquery.notifybar.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
-    <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/style.css?v=<?php echo YOURLS_VERSION; ?>" type="text/css" media="screen" />
+    <script src="<?php yourls_site_url(); ?>/js/jquery-3.5.1.min.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
+    <script src="<?php yourls_site_url(); ?>/js/common.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
+    <script src="<?php yourls_site_url(); ?>/js/jquery.notifybar.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
+    <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/style.css<?php echo $versioned_asset; ?>" type="text/css" media="screen" />
     <?php if ( $tabs ) { ?>
-        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/infos.css?v=<?php echo YOURLS_VERSION; ?>" type="text/css" media="screen" />
-        <script src="<?php yourls_site_url(); ?>/js/infos.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
+        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/infos.css<?php echo $versioned_asset; ?>" type="text/css" media="screen" />
+        <script src="<?php yourls_site_url(); ?>/js/infos.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
     <?php } ?>
     <?php if ( $tablesorter ) { ?>
-        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/tablesorter.css?v=<?php echo YOURLS_VERSION; ?>" type="text/css" media="screen" />
-        <script src="<?php yourls_site_url(); ?>/js/jquery-3.tablesorter.min.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
-        <script src="<?php yourls_site_url(); ?>/js/tablesorte.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
+        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/tablesorter.css<?php echo $versioned_asset; ?>" type="text/css" media="screen" />
+        <script src="<?php yourls_site_url(); ?>/js/jquery-3.tablesorter.min.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
+        <script src="<?php yourls_site_url(); ?>/js/tablesorte.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
     <?php } ?>
     <?php if ( $insert ) { ?>
-        <script src="<?php yourls_site_url(); ?>/js/insert.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
+        <script src="<?php yourls_site_url(); ?>/js/insert.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
     <?php } ?>
     <?php if ( $share ) { ?>
-        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/share.css?v=<?php echo YOURLS_VERSION; ?>" type="text/css" media="screen" />
-        <script src="<?php yourls_site_url(); ?>/js/share.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
-        <script src="<?php yourls_site_url(); ?>/js/clipboard.min.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
+        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/share.css<?php echo $versioned_asset; ?>" type="text/css" media="screen" />
+        <script src="<?php yourls_site_url(); ?>/js/share.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
+        <script src="<?php yourls_site_url(); ?>/js/clipboard.min.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
     <?php } ?>
     <?php if ( $cal ) { ?>
-        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/cal.css?v=<?php echo YOURLS_VERSION; ?>" type="text/css" media="screen" />
+        <link rel="stylesheet" href="<?php yourls_site_url(); ?>/css/cal.css<?php echo $versioned_asset; ?>" type="text/css" media="screen" />
         <?php yourls_l10n_calendar_strings(); ?>
-        <script src="<?php yourls_site_url(); ?>/js/jquery.cal.js?v=<?php echo YOURLS_VERSION; ?>" type="text/javascript"></script>
+        <script src="<?php yourls_site_url(); ?>/js/jquery.cal.js<?php echo $versioned_asset; ?>" type="text/javascript"></script>
     <?php } ?>
     <?php if ( $charts ) { ?>
             <script type="text/javascript" src="https://www.google.com/jsapi"></script>
@@ -157,7 +159,8 @@ function yourls_html_footer($can_query = true) {
     </div><?php // wrap ?>
     <footer id="footer" role="contentinfo"><p>
         <?php
-        $footer  = yourls_s( 'Powered by %s', '<a href="http://yourls.org/" title="YOURLS">YOURLS</a> v ' . YOURLS_VERSION );
+        $footer_version = yourls_get_html_context() === 'login' ? '' : ' v ' . YOURLS_VERSION;
+        $footer  = yourls_s( 'Powered by %s', '<a href="http://yourls.org/" title="YOURLS">YOURLS</a>' . $footer_version );
         $footer .= $num_queries;
         echo yourls_apply_filter( 'html_footer_text', $footer );
         ?>
@@ -191,9 +194,9 @@ function yourls_html_addnew( string $url = '', string $keyword = '' ) {
         <div>
             <form id="new_url_form" action="" method="get">
                 <div>
-                    <label for="add-url"><strong><?php yourls_e( 'Enter the URL' ); ?></strong></label>:
+                    <label for="add-url"><strong><?php yourls_e( 'Enter the URL' ); ?></strong>:</label>
                     <input type="text" id="add-url" name="url" value="<?php echo yourls_esc_attr($url); ?>" class="text" size="80" placeholder="https://" />
-                    <label for="add-keyword"><?php yourls_e( 'Optional '); ?> : <strong><?php yourls_e('Custom short URL'); ?></strong></label>:
+                    <label for="add-keyword"><?php yourls_e( 'Optional '); ?> : <strong><?php yourls_e('Custom short URL'); ?></strong>:</label>
                     <input type="text" id="add-keyword" name="keyword" value="<?php echo yourls_esc_attr($keyword); ?>" class="text" size="8" />
                     <?php yourls_nonce_field( 'add_url', 'nonce-add' ); ?>
                     <input type="button" id="add-button" name="add-button" value="<?php yourls_e( 'Shorten The URL' ); ?>" class="button" onclick="add_link();" />
@@ -668,7 +671,7 @@ function yourls_table_add_row( string $keyword, string $url, string $title, stri
             'keyword_html'  => yourls_esc_html( $keyword ),
         ),
         'url' => array(
-            'template'      => '<a href="%long_url%" title="%title_attr%">%title_html%</a><br/><small>%warning%<a href="%long_url%">%long_url_html%</a></small>',
+            'template'      => '<a href="%long_url%" title="%title_attr%" target="_blank" rel="noopener noreferrer">%title_html%</a><br/><small>%warning%<a href="%long_url%" target="_blank" rel="noopener noreferrer">%long_url_html%</a></small>',
             'long_url'      => yourls_esc_url( $url ),
             'title_attr'    => yourls_esc_attr( $title ),
             'title_html'    => yourls_esc_html( yourls_trim_long_string( $title ) ),

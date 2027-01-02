@@ -1,0 +1,881 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --truf-accent: #35063e;
+  --truf-accent-hover: #4c1458;
+  --truf-ink: #27202b;
+  --truf-muted: #756d79;
+  --truf-page: #f6f3f7;
+  --truf-surface: #fff;
+  --truf-border: #e8e1eb;
+  --truf-nav: #260a2e;
+  --truf-nav-text: #f8f3fa;
+  --truf-row-hover: #f8f3fa;
+  --truf-action-border: #d4bfda;
+  --truf-shadow: 0 8px 24px rgb(38 10 46 / 7%);
+}
+
+body.truf-theme-dark {
+  --truf-accent: #bd91c8;
+  --truf-accent-hover: #d0acd8;
+  --truf-ink: #f2edf4;
+  --truf-muted: #b2a7b7;
+  --truf-page: #17131a;
+  --truf-surface: #211c25;
+  --truf-border: #39313e;
+  --truf-nav: #100b13;
+  --truf-nav-text: #f5eff7;
+  --truf-row-hover: #2a2330;
+  --truf-action-border: #59445f;
+  --truf-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+body.truf-theme-light,
+body.truf-theme-dark {
+  display: block;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--truf-page);
+  color: var(--truf-ink);
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  text-align: left;
+}
+
+body.truf-theme-light div,
+body.truf-theme-light p,
+body.truf-theme-light td,
+body.truf-theme-dark div,
+body.truf-theme-dark p,
+body.truf-theme-dark td {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+body.truf-theme-light h1,
+body.truf-theme-light h2,
+body.truf-theme-light h3,
+body.truf-theme-dark h1,
+body.truf-theme-dark h2,
+body.truf-theme-dark h3 {
+  color: var(--truf-ink);
+  font-family: Montserrat, "Open Sans", sans-serif;
+}
+
+body.truf-theme-light a,
+body.truf-theme-light a:link,
+body.truf-theme-light a:active,
+body.truf-theme-light a:visited,
+body.truf-theme-dark a,
+body.truf-theme-dark a:link,
+body.truf-theme-dark a:active,
+body.truf-theme-dark a:visited {
+  color: var(--truf-accent);
+}
+
+body.truf-theme-light a:hover,
+body.truf-theme-dark a:hover {
+  color: var(--truf-accent-hover);
+}
+
+body.truf-theme-light #wrap,
+body.truf-theme-dark #wrap {
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0 0 0 260px;
+  padding: 36px clamp(20px, 4vw, 64px) 48px;
+  border: 0;
+  background: transparent;
+  color: var(--truf-ink);
+  text-align: left;
+}
+
+body.truf-theme-light header,
+body.truf-theme-dark header {
+  display: none;
+}
+
+body.truf-theme-light.login,
+body.truf-theme-dark.login {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 16px 32px;
+  background: #35063e;
+}
+
+body.truf-theme-light.login #wrap,
+body.truf-theme-dark.login #wrap {
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+body.truf-theme-light.login main,
+body.truf-theme-dark.login main {
+  width: 100%;
+  padding: 0;
+}
+
+body.truf-theme-light.login #login,
+body.truf-theme-dark.login #login {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 76px clamp(24px, 6vw, 56px) 40px;
+  border-radius: 10px;
+  background: var(--truf-surface);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 20%);
+  color: var(--truf-ink);
+}
+
+.truf-login-mark {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  display: block;
+  box-sizing: border-box;
+  width: 92px;
+  height: 92px;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  background: transparent;
+  object-fit: contain;
+}
+
+body.truf-theme-light.login input.text,
+body.truf-theme-dark.login input.text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--truf-border);
+  border-radius: 6px;
+  background: var(--truf-row-hover);
+  color: var(--truf-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+body.truf-theme-light.login #login form > p,
+body.truf-theme-dark.login #login form > p {
+  margin: 0 0 20px;
+  color: var(--truf-ink);
+  font-weight: 600;
+}
+
+body.truf-theme-light.login #login form > p:last-of-type,
+body.truf-theme-dark.login #login form > p:last-of-type {
+  margin: 4px 0 0;
+  text-align: left !important;
+}
+
+body.truf-theme-light.login #login #error-message,
+body.truf-theme-dark.login #login #error-message {
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  border-left: 4px solid #35063e;
+  border-radius: 6px;
+  background: var(--truf-row-hover);
+  color: var(--truf-accent);
+}
+
+body.truf-theme-light.login #cf-turnstile-container,
+body.truf-theme-dark.login #cf-turnstile-container {
+  display: flex;
+  width: 100%;
+  max-width: 360px;
+  justify-content: center;
+  margin: 12px auto 20px;
+}
+
+body.truf-theme-light.login #cf-turnstile-container.cf-turnstile-error,
+body.truf-theme-dark.login #cf-turnstile-container.cf-turnstile-error {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-left: 4px solid #a32437;
+  border-radius: 6px;
+  background: #fff2f3;
+  color: #7d1f2b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+body.truf-theme-light.login #login input.button,
+body.truf-theme-dark.login #login input.button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #35063e;
+  color: #fff;
+  font-family: Montserrat, "Open Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+body.truf-theme-light.login #login input.button:hover,
+body.truf-theme-dark.login #login input.button:hover {
+  background: #4c1458;
+}
+
+body.truf-theme-light.login #login input.text:focus,
+body.truf-theme-dark.login #login input.text:focus {
+  border-color: #35063e;
+  outline: 3px solid rgb(53 6 62 / 18%);
+}
+
+body.truf-theme-light.login #footer,
+body.truf-theme-dark.login #footer {
+  display: none;
+}
+
+body.truf-theme-light nav[role="navigation"],
+body.truf-theme-dark nav[role="navigation"] {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 260px;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px 28px;
+  border: 0;
+  background: var(--truf-nav);
+  color: var(--truf-nav-text);
+  text-align: left;
+}
+
+.truf-brand {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 1px;
+  margin: 0 8px 26px;
+  color: #fff !important;
+  font-family: Montserrat, "Open Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.truf-brand img {
+  display: block;
+  width: 32px;
+  height: 36px;
+  object-fit: contain;
+}
+
+body.truf-theme-light #admin_menu,
+body.truf-theme-dark #admin_menu {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.truf-theme-light #admin_menu li,
+body.truf-theme-dark #admin_menu li {
+  padding: 0;
+  color: var(--truf-nav-text);
+  list-style: none;
+}
+
+body.truf-theme-light #admin_menu li > a,
+body.truf-theme-light #admin_menu li#admin_menu_logout_link,
+body.truf-theme-dark #admin_menu li > a,
+body.truf-theme-dark #admin_menu li#admin_menu_logout_link {
+  display: block;
+  margin: 3px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--truf-nav-text);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+body.truf-theme-light #admin_menu li#admin_menu_logout_link,
+body.truf-theme-dark #admin_menu li#admin_menu_logout_link {
+  white-space: nowrap;
+}
+
+body.truf-theme-light #admin_menu li#admin_menu_logout_link > a,
+body.truf-theme-dark #admin_menu li#admin_menu_logout_link > a {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  text-decoration: underline;
+}
+
+body.truf-theme-light #admin_menu li > a:hover,
+body.truf-theme-light #admin_menu li#admin_menu_logout_link:hover,
+body.truf-theme-dark #admin_menu li > a:hover,
+body.truf-theme-dark #admin_menu li#admin_menu_logout_link:hover {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  list-style: none;
+}
+
+body.truf-theme-light #admin_menu ul,
+body.truf-theme-dark #admin_menu ul {
+  margin: 0 0 8px;
+  padding: 0 0 0 12px;
+  list-style: none;
+}
+
+body.truf-theme-light #admin_menu .admin_menu_sublevel > a,
+body.truf-theme-dark #admin_menu .admin_menu_sublevel > a {
+  padding: 7px 12px;
+  color: rgb(248 243 250 / 78%);
+  font-size: 13px;
+}
+
+body.truf-theme-light #new_url,
+body.truf-theme-dark #new_url {
+  display: block !important;
+  clear: both;
+  margin: 24px 0 0;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 7%);
+  text-align: left;
+}
+
+body.truf-theme-light #new_url > div,
+body.truf-theme-dark #new_url > div,
+body.truf-theme-light #new_url form > div,
+body.truf-theme-dark #new_url form > div {
+  padding: 0;
+  background: transparent;
+}
+
+body.truf-theme-light #new_url form > div,
+body.truf-theme-dark #new_url form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.truf-theme-light #new_url label,
+body.truf-theme-dark #new_url label {
+  color: var(--truf-nav-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.truf-theme-light #new_url input.text,
+body.truf-theme-dark #new_url input.text {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 9px 10px;
+  border: 1px solid rgb(255 255 255 / 20%) !important;
+  border-radius: 7px !important;
+  background: rgb(255 255 255 / 96%) !important;
+  color: #27202b !important;
+  font-size: 13px !important;
+}
+
+body.truf-theme-light #new_url input.button,
+body.truf-theme-dark #new_url input.button {
+  width: 100%;
+  margin: 4px 0 0 !important;
+  padding: 10px 12px;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #35063e !important;
+  font-size: 13px !important;
+  font-weight: 700;
+}
+
+body.truf-theme-light #new_url input.button:hover,
+body.truf-theme-dark #new_url input.button:hover {
+  background: #f0e8f2 !important;
+}
+
+body.truf-theme-light #new_url #feedback,
+body.truf-theme-dark #new_url #feedback {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: #27202b;
+}
+
+body.truf-theme-light main,
+body.truf-theme-dark main {
+  color: var(--truf-ink);
+}
+
+body.truf-theme-light main > p,
+body.truf-theme-dark main > p {
+  color: var(--truf-muted);
+  line-height: 1.6;
+}
+
+body.truf-theme-light #overall_tracking,
+body.truf-theme-dark #overall_tracking {
+  color: var(--truf-ink);
+}
+
+body.truf-theme-light #main_table,
+body.truf-theme-dark #main_table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--truf-border);
+  border-radius: 12px;
+  background: var(--truf-surface);
+  box-shadow: var(--truf-shadow);
+}
+
+body.truf-theme-light #main_table thead th,
+body.truf-theme-light #main_table tfoot th,
+body.truf-theme-dark #main_table thead th,
+body.truf-theme-dark #main_table tfoot th {
+  padding: 12px 10px;
+  border: 0;
+  background: var(--truf-surface);
+  color: var(--truf-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.truf-theme-light #main_table tbody td,
+body.truf-theme-dark #main_table tbody td {
+  padding: 12px 10px;
+  border: 0;
+  border-top: 1px solid var(--truf-border);
+  background: var(--truf-surface);
+  color: var(--truf-ink);
+  vertical-align: middle;
+}
+
+body.truf-theme-light #main_table tbody tr:hover td,
+body.truf-theme-dark #main_table tbody tr:hover td {
+  background: var(--truf-row-hover);
+}
+
+body.truf-theme-light #main_table .keyword,
+body.truf-theme-dark #main_table .keyword {
+  border-left: 3px solid var(--truf-accent);
+}
+
+body.truf-theme-light #main_table .keyword a,
+body.truf-theme-dark #main_table .keyword a {
+  color: var(--truf-accent);
+  font-weight: 700;
+}
+
+body.truf-theme-light input,
+body.truf-theme-light select,
+body.truf-theme-light textarea,
+body.truf-theme-dark input,
+body.truf-theme-dark select,
+body.truf-theme-dark textarea {
+  border-radius: 6px;
+}
+
+body.truf-theme-light input.text,
+body.truf-theme-light select,
+body.truf-theme-light textarea,
+body.truf-theme-dark input.text,
+body.truf-theme-dark select,
+body.truf-theme-dark textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--truf-border) !important;
+  background: var(--truf-surface) !important;
+  color: var(--truf-ink) !important;
+  font-size: 13px !important;
+}
+
+body.truf-theme-light input.button,
+body.truf-theme-light input.submit,
+body.truf-theme-light input[type="submit"],
+body.truf-theme-dark input.button,
+body.truf-theme-dark input.submit,
+body.truf-theme-dark input[type="submit"] {
+  padding: 9px 14px;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: var(--truf-accent) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 700;
+}
+
+body.truf-theme-light input.button:hover,
+body.truf-theme-light input.submit:hover,
+body.truf-theme-light input[type="submit"]:hover,
+body.truf-theme-dark input.button:hover,
+body.truf-theme-dark input.submit:hover,
+body.truf-theme-dark input[type="submit"]:hover {
+  background: var(--truf-accent-hover) !important;
+}
+
+body.truf-theme-light #filter_options,
+body.truf-theme-dark #filter_options {
+  padding: 12px !important;
+  border: 1px solid var(--truf-border);
+  border-radius: 10px;
+  background: var(--truf-surface);
+}
+
+body.truf-theme-light.desktop td.actions input,
+body.truf-theme-light.desktop td.actions a,
+body.truf-theme-dark.desktop td.actions input,
+body.truf-theme-dark.desktop td.actions a {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.truf-theme-light td.actions .button,
+body.truf-theme-dark td.actions .button {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  margin: 1px;
+  border: 1px solid var(--truf-action-border) !important;
+  border-radius: 7px;
+  filter: hue-rotate(80deg) saturate(0.85);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+body.truf-theme-light td.actions,
+body.truf-theme-dark td.actions {
+  white-space: nowrap;
+}
+
+body.truf-theme-light td.actions .button:hover,
+body.truf-theme-dark td.actions .button:hover {
+  border-color: var(--truf-accent) !important;
+  background-color: var(--truf-row-hover);
+}
+
+body.truf-theme-light #tabs,
+body.truf-theme-dark #tabs {
+  min-width: 0;
+  color: var(--truf-ink);
+}
+
+body.truf-theme-light #tabs .tab,
+body.truf-theme-dark #tabs .tab {
+  padding: 18px;
+  border: 1px solid var(--truf-border);
+  border-radius: 12px;
+  background: var(--truf-surface);
+  color: var(--truf-ink);
+}
+
+body.truf-theme-light #tabs ul#headers,
+body.truf-theme-dark #tabs ul#headers {
+  float: none;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--truf-border);
+}
+
+body.truf-theme-light #tabs ul#headers li a,
+body.truf-theme-light #tabs #stats_lines li a,
+body.truf-theme-dark #tabs ul#headers li a,
+body.truf-theme-dark #tabs #stats_lines li a {
+  border: 1px solid var(--truf-border);
+  border-radius: 7px 7px 0 0;
+  background: var(--truf-surface);
+  color: var(--truf-ink);
+}
+
+body.truf-theme-light #tabs ul#headers li a.selected,
+body.truf-theme-light #tabs #stats_lines li a.selected,
+body.truf-theme-dark #tabs ul#headers li a.selected,
+body.truf-theme-dark #tabs #stats_lines li a.selected {
+  border-bottom: 2px solid var(--truf-accent);
+  background: var(--truf-row-hover);
+  color: var(--truf-accent);
+}
+
+body.truf-theme-light #tabs #historical_clicks li:hover,
+body.truf-theme-dark #tabs #historical_clicks li:hover {
+  background: var(--truf-row-hover) !important;
+}
+
+body.truf-theme-light #footer,
+body.truf-theme-dark #footer {
+  position: static;
+  width: auto;
+  padding: 24px 0 0;
+  color: var(--truf-muted);
+  text-align: left;
+}
+
+body.truf-theme-light #footer p,
+body.truf-theme-dark #footer p {
+  border: 0;
+  background: transparent;
+  color: var(--truf-muted);
+}
+
+body.truf-theme-light .truf-theme-settings,
+body.truf-theme-dark .truf-theme-settings {
+  max-width: 720px;
+  padding: 24px;
+  border: 1px solid var(--truf-border);
+  border-radius: 12px;
+  background: var(--truf-surface);
+  box-shadow: var(--truf-shadow);
+}
+
+body.truf-theme-light.truf-help-page,
+body.truf-theme-dark.truf-help-page {
+  background: var(--truf-page) !important;
+}
+
+body.truf-theme-light.truf-help-page #wrap,
+body.truf-theme-dark.truf-help-page #wrap {
+  min-height: 100vh;
+}
+
+body.truf-theme-light.truf-help-page #Container,
+body.truf-theme-dark.truf-help-page #Container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  z-index: auto;
+}
+
+body.truf-theme-light.truf-help-page header,
+body.truf-theme-dark.truf-help-page header {
+  display: block;
+  margin: 0 0 18px;
+}
+
+body.truf-theme-light.truf-help-page #Container h1 a,
+body.truf-theme-dark.truf-help-page #Container h1 a {
+  display: block;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--truf-ink);
+  font-family: Montserrat, "Open Sans", sans-serif;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+body.truf-theme-light.truf-help-page #Content,
+body.truf-theme-dark.truf-help-page #Content {
+  box-sizing: border-box;
+  min-height: 0;
+  margin: 0;
+  padding: 24px clamp(18px, 3vw, 36px);
+  border: 1px solid var(--truf-border);
+  border-radius: 12px;
+  background: var(--truf-surface);
+  box-shadow: var(--truf-shadow);
+  color: var(--truf-ink);
+  z-index: auto;
+}
+
+body.truf-theme-light.truf-help-page #Content p,
+body.truf-theme-dark.truf-help-page #Content p {
+  padding-left: 0;
+  color: var(--truf-ink);
+  line-height: 1.65;
+}
+
+body.truf-theme-light.truf-help-page #Content li,
+body.truf-theme-dark.truf-help-page #Content li {
+  margin-top: 12px;
+}
+
+body.truf-theme-light.truf-help-page #Content h2:before,
+body.truf-theme-light.truf-help-page #Content h3:before,
+body.truf-theme-dark.truf-help-page #Content h2:before,
+body.truf-theme-dark.truf-help-page #Content h3:before {
+  color: var(--truf-accent);
+}
+
+body.truf-theme-light.truf-help-page #Content code,
+body.truf-theme-light.truf-help-page #Content tt,
+body.truf-theme-dark.truf-help-page #Content code,
+body.truf-theme-dark.truf-help-page #Content tt {
+  border-radius: 4px;
+  background: var(--truf-row-hover);
+  color: var(--truf-ink);
+}
+
+body.truf-theme-light.truf-help-page #Content blockquote,
+body.truf-theme-dark.truf-help-page #Content blockquote {
+  border: 1px solid var(--truf-border);
+  border-radius: 8px;
+  background: var(--truf-row-hover);
+}
+
+body.truf-theme-light.truf-help-page #Tabs,
+body.truf-theme-dark.truf-help-page #Tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--truf-border);
+  list-style: none;
+}
+
+body.truf-theme-light.truf-help-page #Tabs li.Tab,
+body.truf-theme-light.truf-help-page #Tabs li.SelectedTab,
+body.truf-theme-dark.truf-help-page #Tabs li.Tab,
+body.truf-theme-dark.truf-help-page #Tabs li.SelectedTab {
+  float: none;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+}
+
+body.truf-theme-light.truf-help-page #Tabs li.Tab a,
+body.truf-theme-light.truf-help-page #Tabs li.SelectedTab a,
+body.truf-theme-dark.truf-help-page #Tabs li.Tab a,
+body.truf-theme-dark.truf-help-page #Tabs li.SelectedTab a {
+  float: none;
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid var(--truf-border);
+  border-radius: 7px;
+  background: var(--truf-surface);
+  color: var(--truf-ink);
+}
+
+body.truf-theme-light.truf-help-page #Tabs li.SelectedTab a,
+body.truf-theme-dark.truf-help-page #Tabs li.SelectedTab a {
+  border-color: var(--truf-accent);
+  background: var(--truf-accent);
+  color: #fff;
+}
+
+body.truf-theme-light.truf-help-page #fade,
+body.truf-theme-dark.truf-help-page #fade {
+  display: none;
+}
+
+body.truf-theme-light .truf-menu-toggle,
+body.truf-theme-dark .truf-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body.truf-theme-light #wrap,
+  body.truf-theme-dark #wrap {
+    margin: 0;
+    padding: 76px 18px 32px;
+  }
+
+  body.truf-theme-light.truf-help-page #wrap,
+  body.truf-theme-dark.truf-help-page #wrap {
+    padding-top: 76px;
+  }
+
+  body.truf-theme-light.login,
+  body.truf-theme-dark.login {
+    padding: 64px 16px 32px;
+  }
+
+  body.truf-theme-light.login #wrap,
+  body.truf-theme-dark.login #wrap {
+    width: min(560px, 100%);
+    margin: 0;
+    padding: 0;
+  }
+
+  body.truf-theme-light.login #login,
+  body.truf-theme-dark.login #login {
+    padding: 68px 24px 28px;
+  }
+
+  body.truf-theme-light nav[role="navigation"],
+  body.truf-theme-dark nav[role="navigation"] {
+    width: min(300px, 86vw);
+    padding: 20px 16px 28px;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+
+  body.truf-nav-open nav[role="navigation"] {
+    transform: translateX(0);
+  }
+
+  body.truf-theme-light .truf-menu-toggle,
+  body.truf-theme-dark .truf-menu-toggle {
+    position: fixed;
+    z-index: 1100;
+    top: 14px;
+    left: 14px;
+    display: block;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 7px;
+    background: #35063e;
+    color: #fff;
+    font: 600 13px "Open Sans", sans-serif;
+    cursor: pointer;
+  }
+
+  body.truf-nav-open .truf-menu-toggle {
+    right: 14px;
+    left: auto;
+  }
+
+  body.truf-theme-light main,
+  body.truf-theme-dark main {
+    overflow-x: auto;
+  }
+
+  body.truf-theme-light #main_table,
+  body.truf-theme-dark #main_table {
+    min-width: 720px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.truf-theme-light *,
+  body.truf-theme-dark * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
